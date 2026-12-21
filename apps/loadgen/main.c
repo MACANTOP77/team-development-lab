@@ -8,14 +8,22 @@
 #include <time.h>
 #include <unistd.h>
 
+#include <string.h>
+
 static double elapsed_ms(const struct timespec *start, const struct timespec *end)
 {
     return (end->tv_sec - start->tv_sec) * 1000.0 +
            (end->tv_nsec - start->tv_nsec) / 1000000.0;
 }
 
-int main(void)
+int main(int argc, char *argv[])
 {
+
+    if (argc == 2 && strcmp(argv[1], "--version") == 0) {
+        printf("loadgen v1.0.0\n");
+        return 0;
+    }
+
     const char *host = cfg_string("TARGET_HOST", "balancer");
     int port = cfg_int("TARGET_PORT", 8080, 1, 65535);
     int count = cfg_int("REQUEST_COUNT", 1000, 1, 1000000);
