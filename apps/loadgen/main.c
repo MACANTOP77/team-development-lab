@@ -24,6 +24,20 @@ int main(int argc, char *argv[])
         return 0;
     }
 
+        if (argc == 2 && strcmp(argv[1], "--help") == 0) {
+        printf(
+            "Usage: loadgen [--help | --version]\n"
+            "\n"
+            "Without arguments: run HTTP load generation.\n"
+            "--help     Show this help.\n"
+            "--version  Show program version.\n"
+            "\n"
+            "Configuration: TARGET_HOST, TARGET_PORT, "
+            "REQUEST_COUNT, OUTPUT_FILE.\n"
+        );
+        return 0;
+    }
+
     const char *host = cfg_string("TARGET_HOST", "balancer");
     int port = cfg_int("TARGET_PORT", 8080, 1, 65535);
     int count = cfg_int("REQUEST_COUNT", 1000, 1, 1000000);
