@@ -1,0 +1,30 @@
+name: C CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build and test
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Clean previous build
+        run: make clean
+
+      - name: Build applications
+        run: make all
+
+      - name: Run tests
+        run: make test
