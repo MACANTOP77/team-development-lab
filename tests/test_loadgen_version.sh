@@ -29,4 +29,20 @@ fi
 printf 'PASS: --version с неверными сетевыми настройками\n'
 
 printf 'PASS: loadgen --version\n'
+
+output=$(TARGET_HOST=does-not-exist.invalid TARGET_PORT=wrong ./apps/loadgen/loadgen -V)
+status=$?
+
+if [ "$status" -ne 0 ]; then
+    printf 'FAIL: -V вернул код %s\n' "$status"
+    exit 1
+fi
+
+if [ "$output" != "loadgen v1.0.0" ]; then
+    printf 'FAIL: неверный вывод -V: %s\n' "$output"
+    exit 1
+fi
+
+printf 'PASS: -V с неверными сетевыми настройками\n'
+
 exit 0

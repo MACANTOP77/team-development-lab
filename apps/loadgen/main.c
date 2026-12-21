@@ -19,18 +19,18 @@ static double elapsed_ms(const struct timespec *start, const struct timespec *en
 int main(int argc, char *argv[])
 {
 
-    if (argc == 2 && strcmp(argv[1], "--version") == 0) {
+    if (argc == 2 && (strcmp(argv[1], "--version") == 0 || strcmp(argv[1], "-V") == 0)) {
         printf("loadgen v1.0.0\n");
         return 0;
     }
 
         if (argc == 2 && (strcmp(argv[1], "--help") == 0 || strcmp(argv[1], "-h") == 0)) {
             printf(
-            "Usage: loadgen [--help | --version]\n"
+            "Usage: loadgen [--help | -h | --version | -V]\n"
             "\n"
             "Without arguments: run HTTP load generation.\n"
             "--help     Show this help.\n"
-            "--version  Show program version.\n"
+            "--version, -V  Show program version.\n"
             "\n"
             "Configuration: TARGET_HOST, TARGET_PORT, "
             "REQUEST_COUNT, OUTPUT_FILE.\n"
