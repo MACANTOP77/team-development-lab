@@ -12,6 +12,7 @@ clean:
 
 test: all
 	sh tests/test_loadgen_version.sh
+	sh tests/test_loadgen_help.sh
 
 .PHONY: all clean test
 	
