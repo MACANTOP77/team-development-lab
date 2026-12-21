@@ -1,0 +1,7 @@
+build/
+**/*.o
+apps/backend/backend
+apps/balancer/balancer
+apps/loadgen/loadgen
+results/
+.git/

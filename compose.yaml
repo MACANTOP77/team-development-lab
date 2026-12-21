@@ -1,0 +1,54 @@
+services:
+  backend-1:
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+    environment:
+      PORT: "8000"
+      SERVER_NAME: backend-1
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+  backend-2:
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+    environment:
+      PORT: "9000"
+      SERVER_NAME: backend-2
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+  balancer:
+    build:
+      context: .
+      dockerfile: apps/balancer/Dockerfile
+    environment:
+      PORT: "8080"
+      BACKENDS: "backend-1:9000,backend-2:9000"
+    ports:
+      - "8080:8080"
+    depends_on:
+      backend-1:
+        condition: service_healthy
+      backend-2:
+        condition: service_healthy
+  loadgen:
+    build:
+      context: .
+      dockerfile: apps/loadgen/Dockerfile
+    environment:
+      TARGET_HOST: balancer
+      TARGET_PORT: "8080"
+      REQUEST_COUNT: "1000"
+      OUTPUT_FILE: /results/result.csv
+    volumes:
+      - /results:/results
+    depends_on:
+      - balancer
