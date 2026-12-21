@@ -9,3 +9,9 @@ clean:
 	make -C apps/balancer clean
 	make -C apps/loadgen clean
 	make -C lib clean
+
+test: all
+	sh tests/test_loadgen_version.sh
+
+.PHONY: all clean test
+	
