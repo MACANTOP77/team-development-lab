@@ -20,7 +20,7 @@ int main(int argc, char *argv[])
 {
 
     if (argc == 2 && strcmp(argv[1], "--version") == 0) {
-        printf("loadgen v1.0.0\n");
+        printf("loadgen v0.0.0\n");
         return 0;
     }
 
