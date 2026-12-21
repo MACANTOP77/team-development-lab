@@ -24,8 +24,8 @@ int main(int argc, char *argv[])
         return 0;
     }
 
-        if (argc == 2 && strcmp(argv[1], "--help") == 0) {
-        printf(
+        if (argc == 2 && (strcmp(argv[1], "--help") == 0 || strcmp(argv[1], "-h") == 0)) {
+            printf(
             "Usage: loadgen [--help | --version]\n"
             "\n"
             "Without arguments: run HTTP load generation.\n"

@@ -24,4 +24,9 @@ status=$?
 check_help
 printf 'PASS: --help с неверными сетевыми настройками\n'
 
+output=$(TARGET_HOST=does-not-exist.invalid TARGET_PORT=wrong ./apps/loadgen/loadgen -h)
+status=$?
+check_help
+printf 'PASS: -h с неверными сетевыми настройками\n'
+
 exit 0
