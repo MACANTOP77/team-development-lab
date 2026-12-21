@@ -1,0 +1,15 @@
+*.o
+*.a
+*.so
+*.dylib
+
+build/
+.DS_Store
+results/*.csv
+*.log
+
+.vscode/
+.idea/
+*.swp
+.env
+
